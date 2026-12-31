@@ -1,29 +1,29 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 
 public enum PitchType
 {
-    FastBall,//Á÷±¸
-    CurveBall,//Ä¿ºê
-    SliderBall//½½¶óÀÌ´õ
+    FastBall,//ì§êµ¬
+    CurveBall,//ì»¤ë¸Œ
+    SliderBall//ìŠ¬ë¼ì´ë”
 }
 public enum CameraMod
 {
-    Pitcher_Cam, //Åõ¼ö Ä«¸Ş¶ó
-    Hitter_Cam, //Å¸ÀÚ Ä«¸Ş¶ó
-    MainCam //¸ŞÀÎ Ä«¸Ş¶ó
+    Pitcher_Cam, //íˆ¬ìˆ˜ ì¹´ë©”ë¼
+    Hitter_Cam, //íƒ€ì ì¹´ë©”ë¼
+    MainCam //ë©”ì¸ ì¹´ë©”ë¼
 }
 
 public enum PitchState
 {
-    Idle,//¾Æ¹«°Íµµ ¾ÈÇÏ´Â »óÅÂ(±âº» »óÅÂ)
-    SelectingPitchType,//±¸Á¾ ¼±ÅÃ
-    SelectingTarget,// Å¸°ÙÀ§Ä¡ ¼±ÅÃ
-    SetAccuracy,//Á¤È®µµ Á¶Á¤
-    Throwing//´øÁö´Â »óÅÂ(ÃÖÁ¾ »óÅÂ)
+    Idle,//ì•„ë¬´ê²ƒë„ ì•ˆí•˜ëŠ” ìƒíƒœ(ê¸°ë³¸ ìƒíƒœ)
+    SelectingPitchType,//êµ¬ì¢… ì„ íƒ
+    SelectingTarget,// íƒ€ê²Ÿìœ„ì¹˜ ì„ íƒ
+    SetAccuracy,//ì •í™•ë„ ì¡°ì •
+    Throwing//ë˜ì§€ëŠ” ìƒíƒœ(ìµœì¢… ìƒíƒœ)
 }
 
-//Á¤È®µµ ¹Ì´Ï°ÔÀÓ °á°ú enum
+//ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ê²°ê³¼ enum
 public enum AccuracyResult
 {
     Perfect,
@@ -33,7 +33,7 @@ public enum AccuracyResult
     Miss
 }
 
-//Åõ±¸ ÆÇÁ¤(Åõ¼ö ÆÇÁ¤) °á°ú enum
+//íˆ¬êµ¬ íŒì •(íˆ¬ìˆ˜ íŒì •) ê²°ê³¼ enum
 public enum ZoneResult
 {
     Strike,
@@ -41,17 +41,17 @@ public enum ZoneResult
     DeadBall,
 }
 
-//Åõ±¸ ÆÇÁ¤(Å¸ÀÚ ÆÇÁ¤) °á°ú enum
+//íˆ¬êµ¬ íŒì •(íƒ€ì íŒì •) ê²°ê³¼ enum
 public enum HitterTimingResult
 {
     Fast,
     Late,
     Perfect,
     Miss,
-    None //½ºÀ® X
+    None //ìŠ¤ìœ™ X
 }
 
-//Åõ±¸ ÆÇÁ¤(Å¸ÀÚ + Åõ¼ö ÆÇÁ¤ -> ÃÖÁ¾ Åõ±¸ ÆÇÁ¤) °á°ú enum
+//íˆ¬êµ¬ íŒì •(íƒ€ì + íˆ¬ìˆ˜ íŒì • -> ìµœì¢… íˆ¬êµ¬ íŒì •) ê²°ê³¼ enum
 public enum FinalJudgeResult
 {
     Strike,
@@ -62,7 +62,7 @@ public enum FinalJudgeResult
     Error
 }
 
-//PitchZone ³ôÀÌ ÆÇÁ¤
+//PitchZone ë†’ì´ íŒì •
 public enum PitchHeightResult
 {
     High,
@@ -71,7 +71,7 @@ public enum PitchHeightResult
     None
 }
 
-//PitchZone ÁË¿ì ÆÇÁ¤
+//PitchZone ì£„ìš° íŒì •
 public enum PitchSideResult
 {
     Left,
@@ -80,7 +80,7 @@ public enum PitchSideResult
     None
 }
 
-//Å¸°İ °á°ú (ÁÂ¿ì)
+//íƒ€ê²© ê²°ê³¼ (ì¢Œìš°)
 public enum HitSideResult
 {
     VeryLeft,
@@ -90,7 +90,7 @@ public enum HitSideResult
     VeryRight
 }
 
-//Å¸°İ °á°ú (³ôÀÌ)
+//íƒ€ê²© ê²°ê³¼ (ë†’ì´)
 public enum HitHeightResult
 {
     VeryHigh,

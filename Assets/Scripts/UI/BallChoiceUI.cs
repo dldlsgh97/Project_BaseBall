@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class BallChoiceUI : UIBase
 {
-    //±∏¡æº±≈√ ¿Ã∫•∆Æ
+    //Íµ¨Ï¢ÖÏÑ†ÌÉù Ïù¥Î≤§Ìä∏
     public Action<PitchType> OnPitchTypeSelected;
 
     public override void OnOpened(object[] param)

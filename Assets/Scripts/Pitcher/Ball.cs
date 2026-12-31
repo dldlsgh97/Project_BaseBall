@@ -1,36 +1,36 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
-    [Header("ÅºÂøÁ¡ À§Ä¡°ª")]
+    [Header("íƒ„ì°©ì  ìœ„ì¹˜ê°’")]
     [SerializeField]
     private Transform StartPosition;
     [SerializeField]
-    private Transform TargetPosition; //Á¤È®µµ ¿ÀÂ÷¾ø´Â ÅºÂøÁ¡
+    private Transform TargetPosition; //ì •í™•ë„ ì˜¤ì°¨ì—†ëŠ” íƒ„ì°©ì 
 
-    [Header("ÅºÂøÁ¡ À§Ä¡ ¿ÀºêÁ§Æ®")]
+    [Header("íƒ„ì°©ì  ìœ„ì¹˜ ì˜¤ë¸Œì íŠ¸")]
     [SerializeField]
-    private Transform targetPoint; //Á¤È®µµ ¿ÀÂ÷Àû¿ëµÈ ÅºÂøÁ¡
+    private Transform targetPoint; //ì •í™•ë„ ì˜¤ì°¨ì ìš©ëœ íƒ„ì°©ì 
     [SerializeField]
     public GameObject Offset_Target;
 
-    [Header("Ä¿ºê °ü·Ã º¯¼ö")]
+    [Header("ì»¤ë¸Œ ê´€ë ¨ ë³€ìˆ˜")]
     [SerializeField]
     private Vector3 midPosition;
 
     private float elapsed;
 
-    private float curveDuration = 1.0f; //±¸¼Ó ½ºÅİ (¼öÄ¡°¡ ÀÛ¾ÆÁú¼ö·Ï µµÂø½Ã°£ÀÌ »¡¶óÁü)
+    private float curveDuration = 1.0f; //êµ¬ì† ìŠ¤í…Ÿ (ìˆ˜ì¹˜ê°€ ì‘ì•„ì§ˆìˆ˜ë¡ ë„ì°©ì‹œê°„ì´ ë¹¨ë¼ì§)
     public float curveAmount = 2.0f;
 
-    [Header("ÀÌº¥Æ®")]
-    //ÅºÂøÁö µµÂø Æ®¸®°Å ÀÌº¥Æ®
+    [Header("ì´ë²¤íŠ¸")]
+    //íƒ„ì°©ì§€ ë„ì°© íŠ¸ë¦¬ê±° ì´ë²¤íŠ¸
     public Action OnBallToTarget;
     public Action<Vector3> OnOffsetTargetPosition;
-    //Å¸ÀÚ Å¸ÀÌ¸Ó ½ºÅ¸Æ® Æ®¸®°Å ÀÌº¥Æ®(Åõ±¸ ½Ã°£µµ °°ÀÌ ³Ñ±è)
+    //íƒ€ì íƒ€ì´ë¨¸ ìŠ¤íƒ€íŠ¸ íŠ¸ë¦¬ê±° ì´ë²¤íŠ¸(íˆ¬êµ¬ ì‹œê°„ë„ ê°™ì´ ë„˜ê¹€)
     public Action<float> OnStartHittingTimer;
     
     private void OnEnable()
@@ -45,7 +45,7 @@ public class Ball : MonoBehaviour
             TargetPosition.transform.position = targetPos.Value;
         }
         SetTargetPosition(accuracy);
-        // ¿©±â¼­ ³Ñ°ÜÁÖÁö¸»°í FlowÂÊ¿¡¼­ ³Ñ°ÜÁÖ±â
+        // ì—¬ê¸°ì„œ ë„˜ê²¨ì£¼ì§€ë§ê³  Flowìª½ì—ì„œ ë„˜ê²¨ì£¼ê¸°
         switch (type)
         {
             case PitchType.FastBall:
@@ -66,11 +66,11 @@ public class Ball : MonoBehaviour
     void SetTargetPosition(float accuracy)
     {
         targetPoint.transform.position = TargetPosition.position;
-        float horizontalOffset = UnityEngine.Random.Range(0, accuracy); //°¡·Î ¿ÀÂ÷ ·£´ı°ª
-        float verticalOffset = UnityEngine.Random.Range(0, accuracy); //¼¼·Î ¿ÀÂ÷ ·£´ı°ª
+        float horizontalOffset = UnityEngine.Random.Range(0, accuracy); //ê°€ë¡œ ì˜¤ì°¨ ëœë¤ê°’
+        float verticalOffset = UnityEngine.Random.Range(0, accuracy); //ì„¸ë¡œ ì˜¤ì°¨ ëœë¤ê°’
         
-        float signX = 1; //°¡·Î¿ÀÂ÷ +- ºÎÈ£
-        float signY = 1; //¼¼·Î¿ÀÂ÷ +- ºÎÈ£
+        float signX = 1; //ê°€ë¡œì˜¤ì°¨ +- ë¶€í˜¸
+        float signY = 1; //ì„¸ë¡œì˜¤ì°¨ +- ë¶€í˜¸
 
         if(UnityEngine.Random.value < 0.5f) signX = -1;
         if (UnityEngine.Random.value < 0.5f) signY = -1;
@@ -88,7 +88,7 @@ public class Ball : MonoBehaviour
     }
     IEnumerator FastBall()
     {
-        #region ÀÌÀü Á÷±¸ ·ÎÁ÷
+        #region ì´ì „ ì§êµ¬ ë¡œì§
         /*Vector3 target = targetPoint.position;
         while (Vector3.Distance(gameObject.transform.position , target) > 0.05f)
         {
@@ -97,7 +97,7 @@ public class Ball : MonoBehaviour
         }
         gameObject.transform.position = StartPosition.position;*/
         #endregion
-        #region ¼öÁ¤ ·ÎÁ÷ (Ä¿ºê, ½½¶óÀÌ´õ¿Í °°ÀÌ ½Ã°£¿¡ µµÂøÇÏ´Â ·ÎÁ÷)
+        #region ìˆ˜ì • ë¡œì§ (ì»¤ë¸Œ, ìŠ¬ë¼ì´ë”ì™€ ê°™ì´ ì‹œê°„ì— ë„ì°©í•˜ëŠ” ë¡œì§)
         Vector3 target = targetPoint.position;
         Vector3 start = StartPosition.position;
 
@@ -112,7 +112,7 @@ public class Ball : MonoBehaviour
         }
         #endregion
         transform.position = StartPosition.position;
-        //Á¾·á Æ®¸®°Å ÀÌº¥Æ®
+        //ì¢…ë£Œ íŠ¸ë¦¬ê±° ì´ë²¤íŠ¸
         OnBallToTarget?.Invoke();
     }
 
@@ -143,7 +143,7 @@ public class Ball : MonoBehaviour
         }
 
         transform.position = StartPosition.position;
-        //Á¾·á Æ®¸®°Å ÀÌº¥Æ®
+        //ì¢…ë£Œ íŠ¸ë¦¬ê±° ì´ë²¤íŠ¸
         OnBallToTarget?.Invoke();
     }
     IEnumerator SliderBall()
@@ -173,7 +173,7 @@ public class Ball : MonoBehaviour
         }
 
         transform.position = StartPosition.position;
-        //Á¾·á Æ®¸®°Å ÀÌº¥Æ®
+        //ì¢…ë£Œ íŠ¸ë¦¬ê±° ì´ë²¤íŠ¸
         OnBallToTarget?.Invoke();
     }
 }

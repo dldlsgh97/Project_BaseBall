@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,9 +9,9 @@ public class PitcherJudge : MonoBehaviour
     private Rect strikeZonePos;
     private StrikeZoneConfig config;
 
-    //µğ¹ö±ë¿ë
+    //ë””ë²„ê¹…ìš©
     public PitchZoneUI pitchZoneUI;
-    //Zone °ª ¹Ş¾Æ¿À±â
+    //Zone ê°’ ë°›ì•„ì˜¤ê¸°
     public void Initialize(Rect pitchZone,Rect strikeZone,StrikeZoneConfig data)
     {
         pitchZonePos = pitchZone;
@@ -19,11 +19,11 @@ public class PitcherJudge : MonoBehaviour
         config = data;
     }
 
-    //½ºÆ®¶óÀÌÅ© ÆÇÁ¤ ¸Ş¼­µå
+    //ìŠ¤íŠ¸ë¼ì´í¬ íŒì • ë©”ì„œë“œ
     public PitchLocation JudgeStrike(Vector3 pos)
     {
         PitchLocation result = new PitchLocation();
-        #region ÆÇÁ¤·ÎÁ÷(±âÃÊ(¼öÁ¤ Àü))
+        #region íŒì •ë¡œì§(ê¸°ì´ˆ(ìˆ˜ì • ì „))
         /*if (strikeZonePos.Contains(pos))
         {
             return ZoneResult.Strike;
@@ -41,7 +41,7 @@ public class PitcherJudge : MonoBehaviour
         }*/
         #endregion
         pitchZoneUI.UIDebug(config);
-        //PitchZone ³»ºÎ ÆÇÁ¤
+        //PitchZone ë‚´ë¶€ íŒì •
         if (!pitchZonePos.Contains(pos))
         {
             return new PitchLocation(
@@ -50,21 +50,21 @@ public class PitcherJudge : MonoBehaviour
                 PitchSideResult.None);
         }
 
-        //À§Ä¡ °è»ê
+        //ìœ„ì¹˜ ê³„ì‚°
         result.Height = GetPitchHeight(pos);
         result.Side = GetPitchSide(pos);
 
-        //Strike ÆÇÁ¤
+        //Strike íŒì •
         if (strikeZonePos.Contains(pos)) result.Zone = ZoneResult.Strike;
         else result.Zone = ZoneResult.Ball;
         Debug.Log($"Pitch Result{result.Zone}, {result.Height},{result.Side}");
         return result;
     }
 
-    //°ø ³ô³·ÀÌ °¡Á®¿À±â
+    //ê³µ ë†’ë‚®ì´ ê°€ì ¸ì˜¤ê¸°
     PitchHeightResult GetPitchHeight(Vector3 pos)
     {
-        //»óÇÏ À§Ä¡°ª ºñÀ²
+        //ìƒí•˜ ìœ„ì¹˜ê°’ ë¹„ìœ¨
         float ratioY = (pos.y - pitchZonePos.yMin) / pitchZonePos.height;
 
         if (ratioY < config.BottomZoneRatio) return PitchHeightResult.Low;
@@ -73,10 +73,10 @@ public class PitcherJudge : MonoBehaviour
 
     }
 
-    //°ø ÁÂ¿ìÀ§Ä¡ °¡Á®¿À±â
+    //ê³µ ì¢Œìš°ìœ„ì¹˜ ê°€ì ¸ì˜¤ê¸°
     PitchSideResult GetPitchSide(Vector3 pos)
     {
-        //»óÇÏ À§Ä¡°ª ºñÀ²
+        //ìƒí•˜ ìœ„ì¹˜ê°’ ë¹„ìœ¨
         float ratioX= (pos.x - pitchZonePos.xMin) / pitchZonePos.width;
 
         if (ratioX < config.LeftZoneRatio) return PitchSideResult.Right;

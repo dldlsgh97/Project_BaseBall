@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,33 +10,33 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private Dictionary<Type, UIBase> uiDict = new();
 
-    [SerializeField] //ÃÊ±â ºñÈ°¼ºÈ­ µÇ¾îÀÖ´Â UIµî·Ï¿ë ¸®½ºÆ®
+    [SerializeField] //ì´ˆê¸° ë¹„í™œì„±í™” ë˜ì–´ìˆëŠ” UIë“±ë¡ìš© ë¦¬ìŠ¤íŠ¸
     private List<UIBase> uiList;
     private void Awake()
     {
         Instance = this;
 
-        //UI ¼öµ¿µî·Ï Ã³¸®
+        //UI ìˆ˜ë™ë“±ë¡ ì²˜ë¦¬
         foreach(var ui in uiList)
         {
             ReisterUI(ui);
         }
     }
-    public void ReisterUI(UIBase ui) //UI µî·Ï
+    public void ReisterUI(UIBase ui) //UI ë“±ë¡
     {
         var type = ui.GetType();
         if (!uiDict.ContainsKey(type))
         {
             uiDict.Add(type, ui);
-            //Debug.Log($"{type}.type {ui}.ui µî·ÏµÈ UI°¹¼ö{uiDict.Count}");
+            //Debug.Log($"{type}.type {ui}.ui ë“±ë¡ëœ UIê°¯ìˆ˜{uiDict.Count}");
         }
         else
         {
-            Debug.Log($"Reister{type} UI °¡ µî·ÏµÇ¾î ÀÖ½À´Ï´Ù");
+            Debug.Log($"Reister{type} UI ê°€ ë“±ë¡ë˜ì–´ ìˆìŠµë‹ˆë‹¤");
         }
     }
 
-    public T Get<T>() where T : UIBase //UI ²¨³»±â
+    public T Get<T>() where T : UIBase //UI êº¼ë‚´ê¸°
     {
         var type = typeof(T);
         if (uiDict.TryGetValue(type, out var ui))
@@ -44,22 +44,22 @@ public class UIManager : MonoBehaviour
             return (T)ui;
         }
 
-        Debug.Log($"[UIManager] {type} UI°¡ µî·ÏµÇÁö ¾Ê¾Ò½À´Ï´Ù");
+        Debug.Log($"[UIManager] {type} UIê°€ ë“±ë¡ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤");
         return null;
     }
-    public void Show<T>(params object[] param) where T : UIBase //UI ¿­±â
+    public void Show<T>(params object[] param) where T : UIBase //UI ì—´ê¸°
     {
         var ui = Get<T>();
         if(ui == null)
         {
-            Debug.LogError($"[UIManager] {typeof(T)} UI°¡ nullÀÔ´Ï´Ù.");
+            Debug.LogError($"[UIManager] {typeof(T)} UIê°€ nullì…ë‹ˆë‹¤.");
             return;
         }
         ui.SetActive(true);
         ui.opened?.Invoke(param);
 
     }
-    public void Hide<T>(params object[] param) where T : UIBase //UI ´İ±â
+    public void Hide<T>(params object[] param) where T : UIBase //UI ë‹«ê¸°
     {
         var ui = Get<T>();
         if (ui == null)

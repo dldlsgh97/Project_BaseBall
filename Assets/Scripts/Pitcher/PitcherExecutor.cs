@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,35 +8,35 @@ public class PitcherExecutor : MonoBehaviour
     [SerializeField]
     private Ball ball;
 
-    //PitcherFlowManager·Î Åõ±¸ Á¾·á ¾Ë¸®´Â ÀÌº¥Æ®
+    //PitcherFlowManagerë¡œ íˆ¬êµ¬ ì¢…ë£Œ ì•Œë¦¬ëŠ” ì´ë²¤íŠ¸
     public event Action OnPitchFinished;
 
-    //Å¸ÀÚ UIÅ¸ÀÌ¹Ö Àü´Ş ÀÌº¥Æ®
+    //íƒ€ì UIíƒ€ì´ë° ì „ë‹¬ ì´ë²¤íŠ¸
     public Action<float> OnStartHittingTimer;
 
     public Action<Vector3> OnOffSetBallTargetPos;
-    //ÀÏ¹İ Åõ±¸ ·ÎÁ÷
+    //ì¼ë°˜ íˆ¬êµ¬ ë¡œì§
     public void ExecutePitch(PitchRequest request)
     {
-        ball.OnBallToTarget -= EndPitch;//Áßº¹ ¹æÁö
-        ball.OnOffsetTargetPosition -= OffSetBallTargetPos;//Áßº¹ ¹æÁö
+        ball.OnBallToTarget -= EndPitch;//ì¤‘ë³µ ë°©ì§€
+        ball.OnOffsetTargetPosition -= OffSetBallTargetPos;//ì¤‘ë³µ ë°©ì§€
         ball.gameObject.SetActive(true);
         ball.OnStartHittingTimer += StartHitterTiming;
         ball.OnOffsetTargetPosition += OffSetBallTargetPos;
         ball.ThrowBall(request.PitchType, request.Accuracy, request.TargetPos);
-        //Åõ±¸ Á¾·á Æ®¸®°Å
+        //íˆ¬êµ¬ ì¢…ë£Œ íŠ¸ë¦¬ê±°
         ball.OnBallToTarget += EndPitch;
     }
 
     void EndPitch()
     {
-        //½ºÆ®¶óÀÌÅ© ÆÇÁ¤ ½ºÅ©¸³Æ® ¸¸µé¾î¼­ ÀÌº¥Æ®·Î ³Ñ±â±â·ÎÁ÷ Ãß°¡
+        //ìŠ¤íŠ¸ë¼ì´í¬ íŒì • ìŠ¤í¬ë¦½íŠ¸ ë§Œë“¤ì–´ì„œ ì´ë²¤íŠ¸ë¡œ ë„˜ê¸°ê¸°ë¡œì§ ì¶”ê°€
         ball.OnBallToTarget -= EndPitch;
         ball.OnStartHittingTimer -= StartHitterTiming;
         ball.OnOffsetTargetPosition -= OffSetBallTargetPos;
         ball.gameObject.SetActive(false);
         ball.Offset_Target.SetActive(false);
-        //Åõ±¸ ·ÎÁ÷ Á¾·á
+        //íˆ¬êµ¬ ë¡œì§ ì¢…ë£Œ
         OnPitchFinished?.Invoke();
     }
 

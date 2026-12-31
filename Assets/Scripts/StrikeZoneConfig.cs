@@ -1,14 +1,14 @@
-using System.Collections;
+锘縰sing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class StrikeZoneConfig
 {
-    [Header("PitchZone 惑窍备开 汲沥")]
+    [Header("PitchZone 靸來晿甑棴 靹れ爼")]
     public float TopZoneRatio = 0.3f;
     public float BottomZoneRatio = 0.3f;
 
-    [Header("PitchZone 谅快备开 汲沥")]
+    [Header("PitchZone 膦岇毎甑棴 靹れ爼")]
     public float LeftZoneRatio = 0.3f;
     public float RightZoneRatio = 0.3f;
 }

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,17 +10,17 @@ public class PitchZoneUI : UIBase
     [SerializeField]
     private RectTransform strikeZone;
 
-    //PitchZoneÀÇ ¸ð¼­¸® 4Á¡À» WorldÁÂÇ¥·Î ÀúÀå
+    //PitchZoneì˜ ëª¨ì„œë¦¬ 4ì ì„ Worldì¢Œí‘œë¡œ ì €ìž¥
     Vector3[] pitchZonecorners = new Vector3[4];
-    //StrikeZoneÀÇ ¸ð¼­¸® 4Á¡À» WorldÁÂÇ¥·Î ÀúÀå
+    //StrikeZoneì˜ ëª¨ì„œë¦¬ 4ì ì„ Worldì¢Œí‘œë¡œ ì €ìž¥
     Vector3[] strikeZoneCorners = new Vector3[4];
 
-    [Header("Debug¿ë UI °¡·Î")]
-    //°¡·Î
+    [Header("Debugìš© UI ê°€ë¡œ")]
+    //ê°€ë¡œ
     public RectTransform DebugLine_1;
     public RectTransform DebugLine_2;
-    [Header("Debug¿ë UI ¼¼·Î")]
-    //¼¼·Î
+    [Header("Debugìš© UI ì„¸ë¡œ")]
+    //ì„¸ë¡œ
     public RectTransform DebugLine_3;
     public RectTransform DebugLine_4;
 
@@ -44,7 +44,7 @@ public class PitchZoneUI : UIBase
         return ConvertToRect(strikeZoneCorners);
     }
 
-    //WorldÁÂÇ¥ -> Rectº¯È¯
+    //Worldì¢Œí‘œ -> Rectë³€í™˜
     private Rect ConvertToRect(Vector3[] corners)
     {
         float width = corners[2].x - corners[0].x;
@@ -53,7 +53,7 @@ public class PitchZoneUI : UIBase
         return new Rect(corners[0].x, corners[0].y, width, height);
     }
 
-    //µð¹ö±ë¿ë
+    //ë””ë²„ê¹…ìš©
     public void UIDebug(StrikeZoneConfig config)
     {
         Rect Zone = pitchZone.rect;
@@ -74,10 +74,10 @@ public class PitchZoneUI : UIBase
         float topY = Mathf.Lerp(yMin, yMax, 1f - config.TopZoneRatio);
 
         Debug.Log($"LeftX{leftX} rightX{rightX}");
-        //°¡·Î
+        //ê°€ë¡œ
         DebugLine_1.anchoredPosition = new Vector2(0f, bottomY);
         DebugLine_2.anchoredPosition = new Vector2(0f, topY);
-        //¼¼·Î
+        //ì„¸ë¡œ
         DebugLine_3.anchoredPosition = new Vector2(leftX,0f);
         DebugLine_4.anchoredPosition = new Vector2(rightX, 0f);
 

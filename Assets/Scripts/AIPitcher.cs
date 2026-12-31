@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,28 +31,28 @@ public class AIPitcher : MonoBehaviour
                 result = PitchType.SliderBall;
                 break;
         }
-        //±∏¡æ º±≈√
+        //Íµ¨Ï¢Ö ÏÑ†ÌÉù
         return result;
     }
     private Vector3 DecideTargetPos()
     {
-        #region ¿Ã¿¸ ∑Œ¡˜
-        /*//Ω∫∆Æ∂Û¿Ã≈©¡∏ ¡ﬂΩ…¡°
+        #region Ïù¥Ï†Ñ Î°úÏßÅ
+        /*//Ïä§Ìä∏ÎùºÏù¥ÌÅ¨Ï°¥ Ï§ëÏã¨Ï†ê
         Vector3 center = PitchZone.transform.position;
 
-        //Ω∫∆Æ∂Û¿Ã≈©¡∏ UI¿« ≥◊ ∏º≠∏Æ ¿ßƒ° πﬁæ∆ø¿±‚
-        //corners[0] -> ¡¬«œ¥‹ ∏º≠∏Æ corners[2] -> øÏªÛ¥‹ ∏º≠∏Æ
+        //Ïä§Ìä∏ÎùºÏù¥ÌÅ¨Ï°¥ UIÏùò ÎÑ§ Î™®ÏÑúÎ¶¨ ÏúÑÏπò Î∞õÏïÑÏò§Í∏∞
+        //corners[0] -> Ï¢åÌïòÎã® Î™®ÏÑúÎ¶¨ corners[2] -> Ïö∞ÏÉÅÎã® Î™®ÏÑúÎ¶¨
         Vector3[] corners = pitchZoneUI.GetCorners();
         float minX = corners[0].x;
         float maxX = corners[2].x;
         float minY = corners[0].y;
         float maxY = corners[2].y;
 
-        //∑£¥˝«— ≈∫¬¯¡° ¡ˆ¡§
+        //ÎûúÎç§Ìïú ÌÉÑÏ∞©Ï†ê ÏßÄÏ†ï
         float randomX = Random.Range(minX, maxX);
         float randomY = Random.Range(minY, maxY);
         float z = center.z;
-        //≈∫¬¯¡° √‚∑¬
+        //ÌÉÑÏ∞©Ï†ê Ï∂úÎ†•
         return new Vector3(randomX,randomY,z);*/
         #endregion
 
@@ -62,20 +62,20 @@ public class AIPitcher : MonoBehaviour
     }
     private float DecideAccuracy()
     {
-        //¡§»Æµµ ¡ˆ¡§ -> 0~1ªÁ¿Ã¿« Ω«ºˆ
+        //Ï†ïÌôïÎèÑ ÏßÄÏ†ï -> 0~1ÏÇ¨Ïù¥Ïùò Ïã§Ïàò
         float rand = Random.value;               
         return rand;
     }
     public PitchRequest SetAIPitcher()
     {
-        //±∏¡∂√º µ•¿Ã≈Õ º≥¡§
+        //Íµ¨Ï°∞Ï≤¥ Îç∞Ïù¥ÌÑ∞ ÏÑ§Ï†ï
         PitchRequest request = new PitchRequest
         {
             PitchType = DecidePitchType(),
             TargetPos = DecideTargetPos(),
             Accuracy = DecideAccuracy()
         };
-        //±∏¡∂√º µ•¿Ã≈Õ ≥—∞‹¡÷±‚
+        //Íµ¨Ï°∞Ï≤¥ Îç∞Ïù¥ÌÑ∞ ÎÑòÍ≤®Ï£ºÍ∏∞
         return request;
     }
 

@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class HitterJudge
 {
     private HitterAccuracyConfig hitterAccData;
-    //»ı¼ºÀÚ·Î µ¥ÀÌÅÍ °¡Á®¿À±â
+    //ìƒì„±ìë¡œ ë°ì´í„° ê°€ì ¸ì˜¤ê¸°
     public HitterJudge(HitterAccuracyConfig data)
     {
         hitterAccData = data;
     }
-    //Å¸ÀÚ Å¸ÀÌ¹Ö ÆÇ´Ü
+    //íƒ€ì íƒ€ì´ë° íŒë‹¨
     public HitterTimingResult HitterTimingJudge(float ratio)
     {
-        //Å¸ÀÌ¹Ö ¹èÀ²°¡Áö°í Á¤È®µµ Ã¼Å©
+        //íƒ€ì´ë° ë°°ìœ¨ê°€ì§€ê³  ì •í™•ë„ ì²´í¬
         if (ratio == -1) return HitterTimingResult.None;
         if (ratio < hitterAccData.missLeftEnd) return HitterTimingResult.Miss;
         if (ratio < hitterAccData.fastEnd) return HitterTimingResult.Fast;

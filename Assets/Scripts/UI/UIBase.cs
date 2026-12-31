@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,7 +8,7 @@ public class UIBase : MonoBehaviour
     public UnityAction<object[]> opened;
     public UnityAction<object[]> closed;
 
-    // ÄÚµå ¾ĞÃà ¹× ÀÛ¼º ÆíÀÇ¸¦ À§ÇØ GameManager°ú UIManagerÀ» º¯¼öÈ­
+    // ì½”ë“œ ì••ì¶• ë° ì‘ì„± í¸ì˜ë¥¼ ìœ„í•´ GameManagerê³¼ UIManagerì„ ë³€ìˆ˜í™”
     protected GameManager gm;
     protected UIManager uiMan;
     private void Awake()
@@ -21,22 +21,22 @@ public class UIBase : MonoBehaviour
         gm = GameManager.instance;
         uiMan = gm.ui;
 
-        uiMan.ReisterUI(this); //UI ÀÚµ¿ µî·Ï·ÎÁ÷
+        uiMan.ReisterUI(this); //UI ìë™ ë“±ë¡ë¡œì§
     }
 
-    public void SetActive(bool isActive) //ÄÚµå ¾ĞÃà¿ë SetActive ÇÔ¼ö »ı¼º
+    public void SetActive(bool isActive) //ì½”ë“œ ì••ì¶•ìš© SetActive í•¨ìˆ˜ ìƒì„±
     {
         gameObject.SetActive(isActive);
     }
 
     public virtual void OnOpened(object[] param) 
     {
-        //UI ¿­¸±¶§ ½ÇÇàµÇ´Â ±â´É
+        //UI ì—´ë¦´ë•Œ ì‹¤í–‰ë˜ëŠ” ê¸°ëŠ¥
     }
 
     public virtual void OnClosed(object[] param) 
     {
-        //UI ´İÈú¶§ ½ÇÇàµÇ´Â ±â´É
+        //UI ë‹«íë•Œ ì‹¤í–‰ë˜ëŠ” ê¸°ëŠ¥
     }
 
 }

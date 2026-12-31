@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AccuracyCalculator
 {
     private AccuracyConfig accData;
-    //µ¥ÀÌÅÍ¸¦ ³Ñ°Ü¹Ş±âÀ§ÇÑ »ı¼ºÀÚ ±¸Çö
+    //ë°ì´í„°ë¥¼ ë„˜ê²¨ë°›ê¸°ìœ„í•œ ìƒì„±ì êµ¬í˜„
     public AccuracyCalculator(AccuracyConfig data)
     {
         accData = data;
@@ -20,18 +20,18 @@ public class AccuracyCalculator
     private float missResult = 1.0f;
     public AccuracyResult Calculate(float ratio)
     {
-        //·ÎÁ÷ ÀÛ¼º
+        //ë¡œì§ ì‘ì„±
         if(ratio < 0) return AccuracyResult.Miss;
         if (ratio <= accData.badEndRatio) return AccuracyResult.Bad;
         if (ratio <= accData.goodEndRatio) return AccuracyResult.Good;
         if (ratio <= accData.veryGoodEndRatio) return AccuracyResult.VeryGood;
         if (ratio <= accData.perfectEndRatio) return AccuracyResult.Perfect;
         
-        //Ãâ·Â½Ã ¿À·ù
+        //ì¶œë ¥ì‹œ ì˜¤ë¥˜
         return AccuracyResult.Miss;
     }
 
-    //Á¤È®µµ -> ¿ÀÂ÷ ¼öÄ¡·Î º¯°æÇÔ¼ö
+    //ì •í™•ë„ -> ì˜¤ì°¨ ìˆ˜ì¹˜ë¡œ ë³€ê²½í•¨ìˆ˜
     public float CheckResult(AccuracyResult result)
     {
         switch (result)

@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//ÀÎ°ÔÀÓ ³»ÀÇ UI
-//°ÅÀÇ ¸ğµç»óÈ²¿¡¼­ ÄÑÁ®ÀÖÀ» ¿¹Á¤
+//ì¸ê²Œì„ ë‚´ì˜ UI
+//ê±°ì˜ ëª¨ë“ ìƒí™©ì—ì„œ ì¼œì ¸ìˆì„ ì˜ˆì •
 public class InGameUI : UIBase
 {
     public override void OnOpened(object[] param)
@@ -15,7 +15,7 @@ public class InGameUI : UIBase
     {
         Debug.Log("InGameUI Close");
     }
-    //ÀÏ½ÃÁ¤Áö ¸Ş´º ÆË¾÷(ÃßÈÄ °ÔÀÓ½Ã°£ Á¤Áöµî ·ÎÁ÷Ãß°¡ ÇÊ¿ä(pauseui¿¡¼­ ½ÇÇàÇØµµ µÇ´Â ·ÎÁ÷))
+    //ì¼ì‹œì •ì§€ ë©”ë‰´ íŒì—…(ì¶”í›„ ê²Œì„ì‹œê°„ ì •ì§€ë“± ë¡œì§ì¶”ê°€ í•„ìš”(pauseuiì—ì„œ ì‹¤í–‰í•´ë„ ë˜ëŠ” ë¡œì§))
     public void OnClickPauseBtn()
     {
         uiMan.Show<PauseUI>();

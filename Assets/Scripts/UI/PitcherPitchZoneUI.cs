@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,16 +7,16 @@ using UnityEngine.UI;
 
 public class PitcherPitchZoneUI : UIBase
 {
-    [SerializeField] //ÅºÂøÁ¡ Ç¥½Ã UI(Åõ¼ö Àü¿ë)
+    [SerializeField] //íƒ„ì°©ì  í‘œì‹œ UI(íˆ¬ìˆ˜ ì „ìš©)
     private RectTransform TargetUI;
-    [SerializeField] //°ø ´øÁö´Â ±¸¿ª UI(Åõ¼ö Àü¿ë)
+    [SerializeField] //ê³µ ë˜ì§€ëŠ” êµ¬ì—­ UI(íˆ¬ìˆ˜ ì „ìš©)
     private RectTransform PitchZone;
-    [SerializeField] //ÅºÂøÁ¡ Ç¥½Ã UI(WorldUI)
+    [SerializeField] //íƒ„ì°©ì  í‘œì‹œ UI(WorldUI)
     private RectTransform WorldTargetUI;
-    [SerializeField] //Åõ¼öUIÄµ¹ö½º
+    [SerializeField] //íˆ¬ìˆ˜UIìº”ë²„ìŠ¤
     private Canvas UICanvas;
    
-    //TestObj ÃÖÁ¾ À§Ä¡°ª => ÅºÂøÁ¡
+    //TestObj ìµœì¢… ìœ„ì¹˜ê°’ => íƒ„ì°©ì 
     private Vector3 WorldTargetPos;
 
     [SerializeField]
@@ -40,13 +40,13 @@ public class PitcherPitchZoneUI : UIBase
         switch (type)
         {
             case PitchType.FastBall:
-                PitchTypeText.text = "Á÷±¸";
+                PitchTypeText.text = "ì§êµ¬";
                 break;
             case PitchType.CurveBall:
-                PitchTypeText.text = "Ä¿ºê";
+                PitchTypeText.text = "ì»¤ë¸Œ";
                 break;
             case PitchType.SliderBall:
-                PitchTypeText.text = "½½¶óÀÌ´õ";
+                PitchTypeText.text = "ìŠ¬ë¼ì´ë”";
                 break;
         }
     }
@@ -65,10 +65,10 @@ public class PitcherPitchZoneUI : UIBase
             WorldTargetPos = WorldTargetUI.position;
             TestObj.transform.position = WorldTargetPos;
             
-            if (Input.GetMouseButtonDown(0))//Ä¿¼­·Î ÁöÁ¤ÈÄ Å¬¸¯½Ã È®Á¤
+            if (Input.GetMouseButtonDown(0))//ì»¤ì„œë¡œ ì§€ì •í›„ í´ë¦­ì‹œ í™•ì •
             {
                 OnPitchZoneSelected?.Invoke(WorldTargetPos);
-                //onComplete?.Invoke(true); //Äİ¹éÀ¸·Î °á°ú Àü´Ş
+                //onComplete?.Invoke(true); //ì½œë°±ìœ¼ë¡œ ê²°ê³¼ ì „ë‹¬
                 //State = PitchState.SetAccuracy;
             }
         }

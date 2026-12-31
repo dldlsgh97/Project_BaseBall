@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class HitterStatConfig
 {
-    //±âº» Å¸ÀÚ ÆÄ¿ö ½ºÅİ
-    //ÃßÈÄ ½ºÅİ µ¥ÀÌÅÍ·Î ±âº» ÆÄ¿ö ½ºÅİ ÀÌµ¿
+    //ê¸°ë³¸ íƒ€ì íŒŒì›Œ ìŠ¤í…Ÿ
+    //ì¶”í›„ ìŠ¤í…Ÿ ë°ì´í„°ë¡œ ê¸°ë³¸ íŒŒì›Œ ìŠ¤í…Ÿ ì´ë™
     public float HitterPower = 30f;
 
-    //ÆÄ¿ö ½ºÅİ ¼¼ºĞÈ­ °è»ê
+    //íŒŒì›Œ ìŠ¤í…Ÿ ì„¸ë¶„í™” ê³„ì‚°
     public float VeryLow = 0.5f;
     public float Low = 0.7f;
     public float Middle = 1.0f;

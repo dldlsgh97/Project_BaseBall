@@ -1,22 +1,22 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CameraManager: MonoBehaviour
 {
-    // ÃßÈÄ audioListener µµ Ä«¸Ş¶ó¿¡ µû¶ó È°¼ºÈ­ ¹× ºñÈ°¼ºÈ­ ÇÊ¿ä
+    // ì¶”í›„ audioListener ë„ ì¹´ë©”ë¼ì— ë”°ë¼ í™œì„±í™” ë° ë¹„í™œì„±í™” í•„ìš”
     [SerializeField]
     private List<Camera> cameras;
 
     private CameraMod gameMod;
     private void OnEnable()
     {
-        //Ä«¸Ş¶ó º¯°æ ÀÌº¥Æ® ±¸µ¶
+        //ì¹´ë©”ë¼ ë³€ê²½ ì´ë²¤íŠ¸ êµ¬ë…
         CameraEvents.OnCameraRequest += SetCamera;
     }
     private void OnDisable()
     {
-        //Ä«¸Ş¶ó º¯°æ ÀÌº¥Æ® ±¸µ¶
+        //ì¹´ë©”ë¼ ë³€ê²½ ì´ë²¤íŠ¸ êµ¬ë…
         CameraEvents.OnCameraRequest -= SetCamera;
     }
     public void SetCamera(CameraMod mod)

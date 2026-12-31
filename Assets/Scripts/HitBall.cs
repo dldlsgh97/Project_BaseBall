@@ -1,24 +1,24 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class HitBall : MonoBehaviour
 {
-    //Å¸°İ°á°ú µ¥ÀÌÅÍ
+    //íƒ€ê²©ê²°ê³¼ ë°ì´í„°
     private FinalHitResult result;
-    //Åõ¼ö ÅºÂøÁ¡ ¹× °ø Ãâ¹ßÁöÁ¡
+    //íˆ¬ìˆ˜ íƒ„ì°©ì  ë° ê³µ ì¶œë°œì§€ì 
     private Vector3 StartPos;
-    //Å¸ÀÚ ½ºÅİ µ¥ÀÌÅÍ
+    //íƒ€ì ìŠ¤í…Ÿ ë°ì´í„°
     private HitterStatConfig data;
-    //·ÎÁ÷ ½ÃÀÛ Æ®¸®°Åº¯¼ö
+    //ë¡œì§ ì‹œì‘ íŠ¸ë¦¬ê±°ë³€ìˆ˜
     private bool isInit = false;
-    //°øÀÌ ³¯¾Æ°¥ ¹æÇâ
+    //ê³µì´ ë‚ ì•„ê°ˆ ë°©í–¥
     private Vector3 velocity;
-    //Áß·Âº¯¼ö(°øÀÌ ³¯¾Æ°¥‹š Æ÷¹°¼±À¸·Î ³¯¾Æ°¡±âÀ§ÇÑ º¯¼ö)
+    //ì¤‘ë ¥ë³€ìˆ˜(ê³µì´ ë‚ ì•„ê°ˆë–„ í¬ë¬¼ì„ ìœ¼ë¡œ ë‚ ì•„ê°€ê¸°ìœ„í•œ ë³€ìˆ˜)
     [SerializeField]
     private float gravity = -9.8f;
 
-    //µ¥ÀÌÅÍ ÃÊ±âÈ­
+    //ë°ì´í„° ì´ˆê¸°í™”
     public void Init(FinalHitResult hitResult, Vector3 pos, HitterStatConfig config)
     {
         result = hitResult;
@@ -46,7 +46,7 @@ public class HitBall : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(VerticalAngle, horizontalAngle, 0f);
         return rotation * Vector3.back;
     }
-    //ÁÂ¿ì °¢µµ °è»ê
+    //ì¢Œìš° ê°ë„ ê³„ì‚°
     float GetHorizontalAngle(HitSideResult side)
     {
         switch (side)
@@ -60,7 +60,7 @@ public class HitBall : MonoBehaviour
         return 0f;
     }
 
-    //»óÇÏ °¢µµ °è»ê
+    //ìƒí•˜ ê°ë„ ê³„ì‚°
     float GetVerticalAngle(HitHeightResult height)
     {
         switch (height)

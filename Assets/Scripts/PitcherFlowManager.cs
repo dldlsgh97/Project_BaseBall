@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,46 +10,46 @@ public class PitcherFlowManager : MonoBehaviour
     [SerializeField]
     private UIManager uiMan;
 
-    [Header("Åõ¼ö ·ÎÁ÷ UI")]
+    [Header("íˆ¬ìˆ˜ ë¡œì§ UI")]
     [SerializeField]
     private BallChoiceUI ballChoiceUI;
     [SerializeField]
     private PitcherPitchZoneUI pitchZoneUI;
     [SerializeField]
     private AccuracyMiniGameUI accUI;
-    //ÃÖÁ¾ ÆÇ´Ü Ç¥½Ã ÅØ½ºÆ®
+    //ìµœì¢… íŒë‹¨ í‘œì‹œ í…ìŠ¤íŠ¸
     [SerializeField]
     private TextMeshProUGUI finalJudgeText;
 
-    [Header("Åõ¼ö °ø´øÁö±â ½ÇÇà ½ºÅ©¸³Æ®")]
+    [Header("íˆ¬ìˆ˜ ê³µë˜ì§€ê¸° ì‹¤í–‰ ìŠ¤í¬ë¦½íŠ¸")]
     [SerializeField]
     private PitcherExecutor executor;
 
-    [Header("Åõ¼ö ·ÎÁ÷ º¯¼ö")]
+    [Header("íˆ¬ìˆ˜ ë¡œì§ ë³€ìˆ˜")]
     private PitchType pitchtype;
     private Vector3 targetPos;
     private float accuracyResult;
 
 
-    [Header("Á¤È®µµ ¹Ì´Ï°ÔÀÓ º¯¼ö")]
+    [Header("ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ë³€ìˆ˜")]
     private AccuracyConfig accData;
     private AccuracyCalculator calculator;
 
-    [Header("AIÅõ¼ö ·ÎÁ÷ ½ºÅ©¸³Æ®")]
+    [Header("AIíˆ¬ìˆ˜ ë¡œì§ ìŠ¤í¬ë¦½íŠ¸")]
     [SerializeField]
     private AIPitcher aIPitcher;
 
-    //Å¸ÀÚ UIÅ¸ÀÌ¹Ö Àü´Ş ÀÌº¥Æ®
+    //íƒ€ì UIíƒ€ì´ë° ì „ë‹¬ ì´ë²¤íŠ¸
     public Action<float> OnStartHittingTimer;
 
     public Action PitchEnd;  
 
-    [Header("½ºÆ®¶óÀÌÅ©Á¸ ÆÇ´Ü º¯¼ö")]
+    [Header("ìŠ¤íŠ¸ë¼ì´í¬ì¡´ íŒë‹¨ ë³€ìˆ˜")]
     [SerializeField]
     private PitcherJudge pitcherJudge;
 
     public Action<PitchLocation, Vector3> OnPitcherJudgeResult;
-    //½ºÆ®¶óÀÌÅ© ÆÇÁ¤ ½ÉÈ­¿ë µ¥ÀÌÅÍ
+    //ìŠ¤íŠ¸ë¼ì´í¬ íŒì • ì‹¬í™”ìš© ë°ì´í„°
     private StrikeZoneConfig zoneConfig;
 
     private void Start()
@@ -58,26 +58,26 @@ public class PitcherFlowManager : MonoBehaviour
         pitchZoneUI = uiMan.Get<PitcherPitchZoneUI>();
         accUI = uiMan.Get<AccuracyMiniGameUI>();
     }
-    //PitchZone,StrikeZone ¿µ¿ª ¹Ş¾Æ¿À±â
+    //PitchZone,StrikeZone ì˜ì—­ ë°›ì•„ì˜¤ê¸°
     public void Initialize(Rect pitchZone,Rect strikeZone,float z)
     {
         zoneConfig = new StrikeZoneConfig();
         aIPitcher.Initialize(pitchZone,z);
         pitcherJudge.Initialize(pitchZone, strikeZone, zoneConfig);        
     }
-    //Åõ±¸ ·ÎÁ÷ ½ÇÇà
+    //íˆ¬êµ¬ ë¡œì§ ì‹¤í–‰
     public void StartPitchFlow()
     {
         uiMan.Show<BallChoiceUI>();
         ballChoiceUI.OnPitchTypeSelected += SetPitchType;
     }
-    //±¸Á¾¼±ÅÃ µ¥ÀÌÅÍ ³Ñ°Ü¹Ş±âÈÄ ´ÙÀ½·ÎÁ÷ ½ÇÇà
+    //êµ¬ì¢…ì„ íƒ ë°ì´í„° ë„˜ê²¨ë°›ê¸°í›„ ë‹¤ìŒë¡œì§ ì‹¤í–‰
     void SetPitchType(PitchType type)
     {
         pitchtype = type;
         ballChoiceUI.OnPitchTypeSelected -= SetPitchType;
         uiMan.Hide<BallChoiceUI>();
-        //´ÙÀ½·ÎÁ÷ ½ÇÇàÇÔ¼ö
+        //ë‹¤ìŒë¡œì§ ì‹¤í–‰í•¨ìˆ˜
         StartSelctingTarget();
     }
 
@@ -91,10 +91,10 @@ public class PitcherFlowManager : MonoBehaviour
         targetPos = pos;
         pitchZoneUI.OnPitchZoneSelected -= SelectingTarget;
         uiMan.Hide<PitcherPitchZoneUI>();
-        //´ÙÀ½·ÎÁ÷ ½ÇÇàÇÔ¼ö
+        //ë‹¤ìŒë¡œì§ ì‹¤í–‰í•¨ìˆ˜
         StartAccuracyFlow();
     }
-    //Á¤È®µµ ¹Ì´Ï°ÔÀÓ ½ÃÀÛ
+    //ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ì‹œì‘
     void StartAccuracyFlow()
     {
         accData = new AccuracyConfig();
@@ -103,43 +103,43 @@ public class PitcherFlowManager : MonoBehaviour
         accUI.OnAccuracyMinigameRatio += CalculateAccuracy;
         accUI.OnResultUIFinished += EndAccuracyFlow;
     }
-    //Á¤È®µµ °è»êÈÄ °á°úÇ¥½Ã 
+    //ì •í™•ë„ ê³„ì‚°í›„ ê²°ê³¼í‘œì‹œ 
     void CalculateAccuracy(float ratio)
     {
         AccuracyResult result = calculator.Calculate(ratio);
         accuracyResult = calculator.CheckResult(result);
         accUI.StartResultLogic(result);
     }
-    //ÄÚ·çÆ¾½ÇÇà ¸Ş¼­µå È£Ãâ
+    //ì½”ë£¨í‹´ì‹¤í–‰ ë©”ì„œë“œ í˜¸ì¶œ
     void EndAccuracyFlow()
     {
         accUI.OnAccuracyMinigameRatio -= CalculateAccuracy;
         accUI.OnResultUIFinished -= EndAccuracyFlow;
         uiMan.Hide<AccuracyMiniGameUI>();
-        //´ÙÀ½·ÎÁ÷ ½ÇÇàÇÔ¼ö
+        //ë‹¤ìŒë¡œì§ ì‹¤í–‰í•¨ìˆ˜
         StartPitch();
     }
 
-    //°ø ´øÁö±â ·ÎÁ÷
+    //ê³µ ë˜ì§€ê¸° ë¡œì§
     void StartPitch()
     {
-        //Áßº¹¹æÁö
+        //ì¤‘ë³µë°©ì§€
         executor.OnStartHittingTimer -= StartHitterTiming;
         executor.OnOffSetBallTargetPos -= SetStrikeJudge;
 
-        //Å¸ÀÚ UI·Î µ¥ÀÌÅÍ ´øÁö´Â ÀÌº¥Æ®
+        //íƒ€ì UIë¡œ ë°ì´í„° ë˜ì§€ëŠ” ì´ë²¤íŠ¸
         executor.OnStartHittingTimer += StartHitterTiming;
 
-        //Åõ±¸ ·ÎÁ÷¿¡¼­ Á¤ÇÑ ¹Ì´Ï°ÔÀÓ ±¸Á¶Ã¼·Î º´ÇÕ
+        //íˆ¬êµ¬ ë¡œì§ì—ì„œ ì •í•œ ë¯¸ë‹ˆê²Œì„ êµ¬ì¡°ì²´ë¡œ ë³‘í•©
         PitchRequest request = new PitchRequest
         {
             PitchType = pitchtype,
             TargetPos = targetPos,
             Accuracy = accuracyResult
         };
-        //ÀÏ¹İ Åõ±¸ ·ÎÁ÷
+        //ì¼ë°˜ íˆ¬êµ¬ ë¡œì§
         executor.OnPitchFinished += EndPitch;
-        //¿ÀÂ÷°ª Àû¿ëµÈ ÅºÂøÁ¡À» °¡Á®¿Í ½ºÆ®¶óÀÌÅ© ÆÇÁ¤
+        //ì˜¤ì°¨ê°’ ì ìš©ëœ íƒ„ì°©ì ì„ ê°€ì ¸ì™€ ìŠ¤íŠ¸ë¼ì´í¬ íŒì •
         executor.OnOffSetBallTargetPos += SetStrikeJudge;
 
         executor.ExecutePitch(request);
@@ -150,22 +150,22 @@ public class PitcherFlowManager : MonoBehaviour
     {
         executor.OnPitchFinished -= EndPitch;
         executor.OnStartHittingTimer -= StartHitterTiming;
-        //Åõ±¸ Á¾·á ÀÌÈÄ ·ÎÁ÷
+        //íˆ¬êµ¬ ì¢…ë£Œ ì´í›„ ë¡œì§
         PitchEnd?.Invoke();
     }
 
     public void AIPitch()
     {
-        //Áßº¹¹æÁö
+        //ì¤‘ë³µë°©ì§€
         executor.OnStartHittingTimer -= StartHitterTiming;
         executor.OnOffSetBallTargetPos -= SetStrikeJudge;
         
-        //Å¸ÀÚ UI·Î µ¥ÀÌÅÍ ´øÁö´Â ÀÌº¥Æ®
+        //íƒ€ì UIë¡œ ë°ì´í„° ë˜ì§€ëŠ” ì´ë²¤íŠ¸
         executor.OnStartHittingTimer += StartHitterTiming;
         PitchRequest aiRequest = aIPitcher.SetAIPitcher();
         executor.OnPitchFinished += EndPitch;
 
-        //¿ÀÂ÷°ª Àû¿ëµÈ ÅºÂøÁ¡À» °¡Á®¿Í ½ºÆ®¶óÀÌÅ© ÆÇÁ¤
+        //ì˜¤ì°¨ê°’ ì ìš©ëœ íƒ„ì°©ì ì„ ê°€ì ¸ì™€ ìŠ¤íŠ¸ë¼ì´í¬ íŒì •
         executor.OnOffSetBallTargetPos += SetStrikeJudge;
 
         executor.ExecutePitch(aiRequest);
@@ -176,14 +176,14 @@ public class PitcherFlowManager : MonoBehaviour
         OnStartHittingTimer?.Invoke(duration);
     }
 
-    //½ºÆ®¶óÀÌÅ© ÆÇÁ¤
+    //ìŠ¤íŠ¸ë¼ì´í¬ íŒì •
     void SetStrikeJudge(Vector3 pos)
     {
         PitchLocation result = pitcherJudge.JudgeStrike(pos);
         OnPitcherJudgeResult?.Invoke(result,pos);
     }
 
-    //ÃÖÁ¾ ÆÇ´Ü UI¿¡ Ç¥½Ã
+    //ìµœì¢… íŒë‹¨ UIì— í‘œì‹œ
     public void ShowJudgeResult(FinalHitResult result)
     {
         finalJudgeText.gameObject.SetActive(true);

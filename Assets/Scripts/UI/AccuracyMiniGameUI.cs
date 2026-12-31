@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +7,7 @@ using TMPro;
 
 public class AccuracyMiniGameUI : UIBase
 {
-    [Header("Á¤È®µµ °ü·Ã")]
+    [Header("ì •í™•ë„ ê´€ë ¨")]
     [SerializeField]
     private RectTransform arrow;
     [SerializeField]
@@ -24,10 +24,10 @@ public class AccuracyMiniGameUI : UIBase
     float timer = 0f;
     private bool isInitAccuaracy = false;
 
-    //µû·Î ¸¸µé¾î³õÀº Á¤È®µµ ºñÀ² ½ºÅ©¸³Æ®
+    //ë”°ë¡œ ë§Œë“¤ì–´ë†“ì€ ì •í™•ë„ ë¹„ìœ¨ ìŠ¤í¬ë¦½íŠ¸
     private AccuracyConfig accData;
 
-    private float maxDuration = 2f; //Ä¿¼­ ¿Õº¹ ½Ã°£
+    private float maxDuration = 2f; //ì»¤ì„œ ì™•ë³µ ì‹œê°„
 
     [SerializeField]
     private RectTransform perfectZone;
@@ -40,15 +40,15 @@ public class AccuracyMiniGameUI : UIBase
     [SerializeField]
     private TextMeshProUGUI AccuaracyResultText;
 
-    //Á¤È®µµ ¹Ì´Ï°ÔÀÓ °á°ú ³Ñ°ÜÁÖ´Â ÀÌº¥Æ®
+    //ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ê²°ê³¼ ë„˜ê²¨ì£¼ëŠ” ì´ë²¤íŠ¸
     public Action<float> OnAccuracyMinigameRatio;
 
-    //Á¤È®µµ UI¿¡ Ç¥½Ã·ÎÁ÷ ³¡³µ´ÂÁö È®ÀÎÇÏ´Â ÀÌº¥Æ®
+    //ì •í™•ë„ UIì— í‘œì‹œë¡œì§ ëë‚¬ëŠ”ì§€ í™•ì¸í•˜ëŠ” ì´ë²¤íŠ¸
     public Action OnResultUIFinished;
 
     public override void OnOpened(object[] param)
     {
-        Debug.Log("Á¤È®µµ OnOpened");
+        Debug.Log("ì •í™•ë„ OnOpened");
         accData = (AccuracyConfig)param[0];
         StartUI();
         StartAccuaryMiniGame();
@@ -57,7 +57,7 @@ public class AccuracyMiniGameUI : UIBase
 
     void StartUI()
     {
-        Debug.Log("Á¤È®µµ ¹Ì´Ï°ÔÀÓ OnEnable");
+        Debug.Log("ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ OnEnable");
         rt = gauge.GetComponent<RectTransform>();
         gaugeWidth = rt.sizeDelta.x;
         float gaugeCenter = rt.anchoredPosition.x;
@@ -69,7 +69,7 @@ public class AccuracyMiniGameUI : UIBase
     }
     public void StartAccuaryMiniGame()
     {
-        Debug.Log("Á¤È®µµ ¹Ì´Ï°ÔÀÓ ½ÃÀÛ");
+        Debug.Log("ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ì‹œì‘");
         if (!isInitAccuaracy)
         {
             InitAccuracyMiniGame();
@@ -78,42 +78,42 @@ public class AccuracyMiniGameUI : UIBase
         }
     }
 
-    private void Update() //±âÁ¸ StartAccuaryMiniGameÀÇ ¿òÁ÷ÀÓ ·ÎÁ÷ ºĞ¸®
+    private void Update() //ê¸°ì¡´ StartAccuaryMiniGameì˜ ì›€ì§ì„ ë¡œì§ ë¶„ë¦¬
     {
         if (!isMove) return;
 
         timer += Time.deltaTime;
         float halfDuration = maxDuration / 2;
 
-        //È­»ìÇ¥ ÀÌµ¿ ·ÎÁ÷ (½Ã°£ ±â¹İÀ¸·Î ÇÑ¹ø¸¸ ¿Õº¹)
+        //í™”ì‚´í‘œ ì´ë™ ë¡œì§ (ì‹œê°„ ê¸°ë°˜ìœ¼ë¡œ í•œë²ˆë§Œ ì™•ë³µ)
         float durationRatio = Mathf.PingPong(timer, halfDuration) / halfDuration;
         float posX = Mathf.Lerp(gaugeLeftEdge + (arrowWidth / 2), gaugeLeftEdge + arrowRange + (arrowWidth / 2), durationRatio);             
         arrow.anchoredPosition = new Vector2(posX, arrow.anchoredPosition.y);
 
-        //½Ã°£ÃÊ°ú ÀÚµ¿ ½ÇÆĞ
+        //ì‹œê°„ì´ˆê³¼ ìë™ ì‹¤íŒ¨
         if(timer >= maxDuration)
         {
             isMove = false;
-            Debug.Log("½Ã°£ ÃÊ°ú ½ÇÆĞ");
-            //½Ã°£ÃÊ°ú ½ÇÆĞ -> ratio = 0
+            Debug.Log("ì‹œê°„ ì´ˆê³¼ ì‹¤íŒ¨");
+            //ì‹œê°„ì´ˆê³¼ ì‹¤íŒ¨ -> ratio = 0
             OnAccuracyMinigameRatio?.Invoke(-1);
         }
 
-        //Å¬¸¯½Ã Á¤È®µµ ÆÇÁ¤
+        //í´ë¦­ì‹œ ì •í™•ë„ íŒì •
         if (Input.GetMouseButtonDown(0))
         {
             isMove = false;
             float arrowX = arrow.anchoredPosition.x;
             float ratio = (arrowX - gaugeLeftEdge) / gaugeWidth;
 
-            //Á¤È®µµ ºñÀ²¸¸ ÀÌº¥Æ®·Î »Ñ·ÁÁÜ(Á¤È®µµ ÆÇ´Ü X)
+            //ì •í™•ë„ ë¹„ìœ¨ë§Œ ì´ë²¤íŠ¸ë¡œ ë¿Œë ¤ì¤Œ(ì •í™•ë„ íŒë‹¨ X)
             OnAccuracyMinigameRatio?.Invoke(ratio);
         }   
     }
-    void InitAccuracyMiniGame() //Á¤È®µµ ¹Ì´Ï°ÔÀÓ È­»ìÇ¥ ÃÊ±âÈ­ ¹× Å¸ÀÌ¸Óº¯¼ö ÃÊ±âÈ­ ·ÎÁ÷
+    void InitAccuracyMiniGame() //ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ í™”ì‚´í‘œ ì´ˆê¸°í™” ë° íƒ€ì´ë¨¸ë³€ìˆ˜ ì´ˆê¸°í™” ë¡œì§
     {
-        Debug.Log("Á¤È®µµ ¹Ì´Ï°ÔÀÓ ÃÊ±âÈ­");        
-        // ÃÊ±âÈ­
+        Debug.Log("ì •í™•ë„ ë¯¸ë‹ˆê²Œì„ ì´ˆê¸°í™”");        
+        // ì´ˆê¸°í™”
         timer = 0;
         SetZoneUISize(perfectZone, accData.perfectStartRatio, accData.perfectEndRatio);
         SetZoneUISize(veryGoodZone, accData.veryGoodStartRatio, accData.veryGoodEndRatio);
@@ -123,9 +123,9 @@ public class AccuracyMiniGameUI : UIBase
         arrow.anchoredPosition = new Vector2(posX, arrow.anchoredPosition.y);
         AccuaracyResultText.text = "";
     }
-    void SetZoneUISize(RectTransform zoneRT, float startRatio, float endRatio) //Á¤È®µµ ±¸°£ UIÅ©±â Á¶Á¤
+    void SetZoneUISize(RectTransform zoneRT, float startRatio, float endRatio) //ì •í™•ë„ êµ¬ê°„ UIí¬ê¸° ì¡°ì •
     {
-        Debug.Log($"{zoneRT}Á¤È®µµ UI»çÀÌÁî Á¶Á¤");
+        Debug.Log($"{zoneRT}ì •í™•ë„ UIì‚¬ì´ì¦ˆ ì¡°ì •");
         float zoneWidth = gaugeWidth * (endRatio - startRatio);
         float center = (startRatio + endRatio) / 2;
         float centerX = gaugeWidth * center - (gaugeWidth / 2);
@@ -137,7 +137,7 @@ public class AccuracyMiniGameUI : UIBase
     {
         StartCoroutine(ShowResultAndClose(result));
     }
-    private IEnumerator ShowResultAndClose(AccuracyResult result) //UIÅØ½ºÆ® Ç¥½Ãµô·¹ÀÌ¿ë ÄÚ·çÆ¾
+    private IEnumerator ShowResultAndClose(AccuracyResult result) //UIí…ìŠ¤íŠ¸ í‘œì‹œë”œë ˆì´ìš© ì½”ë£¨í‹´
     {
         AccuaracyResultText.text = result.ToString();
         yield return new WaitForSeconds(0.5f);        

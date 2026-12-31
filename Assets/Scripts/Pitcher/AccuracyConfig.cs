@@ -1,15 +1,15 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AccuracyConfig
 {
-    //»ı¼ºÀÚ¿¡¼­ ±¸°£ ºñÀ²°è»ê
+    //ìƒì„±ìì—ì„œ êµ¬ê°„ ë¹„ìœ¨ê³„ì‚°
     public AccuracyConfig()
     {
         SetAccuaryRatio();
     }
-    [Header("Á¤È®µµ ±¸°£")]
+    [Header("ì •í™•ë„ êµ¬ê°„")]
     public float perfectStartRatio;
     public float perfectEndRatio;
     
@@ -27,7 +27,7 @@ public class AccuracyConfig
     public float goodRatio = 0.5f;
     public float badRatio = 0.1f;
 
-    void SetAccuaryRatio() //Á¤È®µµ ±¸°£ ºñÀ²¿¡ µû¸¥ ±¸°£ ½ÃÀÛÁ¡°ú ³¡Á¡ ¼³Á¤
+    void SetAccuaryRatio() //ì •í™•ë„ êµ¬ê°„ ë¹„ìœ¨ì— ë”°ë¥¸ êµ¬ê°„ ì‹œì‘ì ê³¼ ëì  ì„¤ì •
     {
         badEndRatio = badStartRatio + badRatio;
         goodStartRatio = badEndRatio;

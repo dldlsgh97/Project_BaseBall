@@ -1,8 +1,8 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//ÀÏ½ÃÁ¤Áö ÆË¾÷ ½ºÅ©¸³Æ®
+//ì¼ì‹œì •ì§€ íŒì—… ìŠ¤í¬ë¦½íŠ¸
 public class PauseUI : UIBase
 {
     public override void OnOpened(object[] param)
@@ -15,12 +15,12 @@ public class PauseUI : UIBase
         Debug.Log("PauseUI Close");
     }
 
-    //°ÔÀÓ ÀÏ½ÃÁ¤Áö ÇØÁ¦·ÎÁ÷ Ãß°¡ ÇÊ¿ä(Onclosed¿¡ Ãß°¡ÇÏ¸é µÉ°Í°°À½)
+    //ê²Œì„ ì¼ì‹œì •ì§€ í•´ì œë¡œì§ ì¶”ê°€ í•„ìš”(Onclosedì— ì¶”ê°€í•˜ë©´ ë ê²ƒê°™ìŒ)
     public void OnClickResumeBtn()
     {
         uiMan.Hide<PauseUI>();
     }
-    //¸ŞÀÎ¸Ş´º·Î º¹±Í
+    //ë©”ì¸ë©”ë‰´ë¡œ ë³µê·€
     public void OnClickMainMenuBtn()
     {
         uiMan.Hide<PauseUI>();

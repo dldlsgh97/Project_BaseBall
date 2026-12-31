@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,7 +9,7 @@ public struct PitchRequest
     public float Accuracy;
 }
 
-// Á¤È®ÇÑ Åõ±¸ÆÇÁ¤ À§ÇÑ ±¸Á¶Ã¼
+// ì •í™•í•œ íˆ¬êµ¬íŒì • ìœ„í•œ êµ¬ì¡°ì²´
 public struct PitchLocation
 {
     public ZoneResult Zone;

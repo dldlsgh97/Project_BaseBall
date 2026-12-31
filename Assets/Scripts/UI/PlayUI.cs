@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,14 +16,14 @@ public class PlayUI : UIBase
         Debug.Log("PlayUI Close");
     }
 
-    //Åõ¼ö ¹öÆ° Å¬¸¯½Ã ÇöÀç UI´İ°í ¸ŞÀÎ Ä«¸Ş¶ó º¯°æ
+    //íˆ¬ìˆ˜ ë²„íŠ¼ í´ë¦­ì‹œ í˜„ì¬ UIë‹«ê³  ë©”ì¸ ì¹´ë©”ë¼ ë³€ê²½
     public void OnClickPitherBtn()
     {
         CameraEvents.OnCameraRequest?.Invoke(CameraMod.Pitcher_Cam);
         //gm.SetCamera(CameraMod.Pitcher_Cam);
         OpenUI();
     }
-    //Å¸ÀÚ ¹öÆ° Å¬¸¯½Ã ÇöÀç UI´İ°í ¸ŞÀÎ Ä«¸Ş¶ó º¯°æ
+    //íƒ€ì ë²„íŠ¼ í´ë¦­ì‹œ í˜„ì¬ UIë‹«ê³  ë©”ì¸ ì¹´ë©”ë¼ ë³€ê²½
     public void OnClickHitterBtn()
     {
         CameraEvents.OnCameraRequest?.Invoke(CameraMod.Hitter_Cam);

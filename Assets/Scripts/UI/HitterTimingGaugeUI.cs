@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,8 +15,8 @@ public class HitterTimingGaugeUI : UIBase
     private float gaugeRightEdge = 0;
     private float cursorWidth = 0;
 
-    private float ballTimer = 0; //°øÀÌ ´øÁ®Á®¼­ ÅºÂøÁö¿¡ µµ´ŞÇÏ´Â ÀüÃ¼ ½Ã°£
-    private float timingRatio = 0; //Å¸ÀÚ°¡ ¹èÆ®¸¦ ÈÖµÎ¸£´Â Å¸ÀÌ¹Ö/ÀüÃ¼½Ã°£ ºñÀ²
+    private float ballTimer = 0; //ê³µì´ ë˜ì ¸ì ¸ì„œ íƒ„ì°©ì§€ì— ë„ë‹¬í•˜ëŠ” ì „ì²´ ì‹œê°„
+    private float timingRatio = 0; //íƒ€ìê°€ ë°°íŠ¸ë¥¼ íœ˜ë‘ë¥´ëŠ” íƒ€ì´ë°/ì „ì²´ì‹œê°„ ë¹„ìœ¨
     private float gaugeTimer = 0;
     [SerializeField]
     private float cursorSpeed = 0;
@@ -28,10 +28,10 @@ public class HitterTimingGaugeUI : UIBase
 
     private Coroutine timerCoroutine;
 
-    //Å¸ÀÌ¹Ö µ¥ÀÌÅÍ º¯¼ö
+    //íƒ€ì´ë° ë°ì´í„° ë³€ìˆ˜
     private HitterAccuracyConfig hitterAccData;
 
-    //Å¸ÀÌ¹Ö ±¸°£ UI 
+    //íƒ€ì´ë° êµ¬ê°„ UI 
     [SerializeField]
     private RectTransform perfectZone;
     [SerializeField]
@@ -43,7 +43,7 @@ public class HitterTimingGaugeUI : UIBase
     [SerializeField]
     private RectTransform rightMissZone;
 
-    //Å¸ÀÚ ¹èÆÃÅ¸ÀÌ¹Ö °á°ú ³Ñ°ÜÁÖ±â¿ë ÀÌº¥Æ®
+    //íƒ€ì ë°°íŒ…íƒ€ì´ë° ê²°ê³¼ ë„˜ê²¨ì£¼ê¸°ìš© ì´ë²¤íŠ¸
     public Action<float> OnTimingFinished;
     public override void OnOpened(object[] param)
     {
@@ -54,7 +54,7 @@ public class HitterTimingGaugeUI : UIBase
         gaugeRightEdge = gaugeCenter + (gaugeWidth / 2);
         cursorWidth = cursor.sizeDelta.x;
 
-        //±¸¼Ó º¯¼ö ¼³Á¤
+        //êµ¬ì† ë³€ìˆ˜ ì„¤ì •
         ballTimer = (float)param[0];
         hitterAccData = (HitterAccuracyConfig)param[1];
         gaugeTimer = ballTimer / 0.7f;
@@ -70,15 +70,15 @@ public class HitterTimingGaugeUI : UIBase
         }
         timerCoroutine = StartCoroutine(MoveCursor());
     }
-    void InitCursor() //·ÎÁ÷ ÃÊ±âÈ­
+    void InitCursor() //ë¡œì§ ì´ˆê¸°í™”
     {
-        // Ä¿¼­À§Ä¡ ÃÊ±âÈ­
+        // ì»¤ì„œìœ„ì¹˜ ì´ˆê¸°í™”
         float posX = gaugeLeftEdge + (cursorWidth / 2);
         float endPosX = gaugeRightEdge - (cursorWidth / 2);
         cursorStartPos = new Vector2(posX, cursor.anchoredPosition.y);
         cursorEndPos = new Vector2(endPosX, cursor.anchoredPosition.y);
         cursor.anchoredPosition = cursorStartPos;
-        //UIÀ§Ä¡ ¼³Á¤
+        //UIìœ„ì¹˜ ì„¤ì •
         SetZoneUISize(perfectZone, hitterAccData.perfectStart, hitterAccData.perfectEnd);
         SetZoneUISize(fastZone, hitterAccData.fastStart, hitterAccData.fastEnd);
         SetZoneUISize(slowZone, hitterAccData.slowStart, hitterAccData.slowEnd);
@@ -86,7 +86,7 @@ public class HitterTimingGaugeUI : UIBase
         SetZoneUISize(rightMissZone, hitterAccData.missRightStart, 1);
     }
 
-    IEnumerator MoveCursor() //Ä¿¼­¸¦ ¿òÁ÷ÀÌ´Â ÄÚ·çÆ¾
+    IEnumerator MoveCursor() //ì»¤ì„œë¥¼ ì›€ì§ì´ëŠ” ì½”ë£¨í‹´
     {
         float elapsed = 0f;
         while (elapsed <= gaugeTimer)
@@ -97,11 +97,11 @@ public class HitterTimingGaugeUI : UIBase
             cursor.anchoredPosition = pos;
             yield return null;
         }
-        //½ºÀ®¾ÈÇßÀ»¶§
+        //ìŠ¤ìœ™ì•ˆí–ˆì„ë•Œ
         OnTimingFinished?.Invoke(-1);
     }
 
-    //Å¸°İ¹öÆ° Å¬¸¯½Ã ÄÚ·çÆ¾ Á¤Áö
+    //íƒ€ê²©ë²„íŠ¼ í´ë¦­ì‹œ ì½”ë£¨í‹´ ì •ì§€
     public void StopHitterCoroutine()
     {
         StartCoroutine(HitterTimingResult());
@@ -112,12 +112,12 @@ public class HitterTimingGaugeUI : UIBase
         isInitHitterTiming = false;
         float cursorX = cursor.anchoredPosition.x;
         timingRatio = (cursorX - gaugeLeftEdge) / gaugeWidth;
-        //Å¸ÀÚ ¹èÆÃÅ¸ÀÌ¹Ö °á°ú ³Ñ°ÜÁÖ±â¿ë ÀÌº¥Æ®
+        //íƒ€ì ë°°íŒ…íƒ€ì´ë° ê²°ê³¼ ë„˜ê²¨ì£¼ê¸°ìš© ì´ë²¤íŠ¸
         OnTimingFinished?.Invoke(timingRatio);
         yield return null;
     }
 
-    //Å¸ÀÌ¹Ö UI±¸°£ ¼³Á¤ 
+    //íƒ€ì´ë° UIêµ¬ê°„ ì„¤ì • 
     void SetZoneUISize(RectTransform zoneRt, float startRatio,float endRatio)
     {
         float zoneWidth = gaugeWidth * (endRatio - startRatio);

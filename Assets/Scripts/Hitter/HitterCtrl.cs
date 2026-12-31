@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,12 +16,12 @@ public class HitterCtrl : MonoBehaviour
     {
         anim = GetComponent<Animator>();       
     }
-    //¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®(Å¸ÀÚ¹èÆ®°¡ ½ºÆ®¶óÀÌÅ©Á¸À» Áö³ª´Â ½ÃÁ¡)
+    //ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸(íƒ€ìë°°íŠ¸ê°€ ìŠ¤íŠ¸ë¼ì´í¬ì¡´ì„ ì§€ë‚˜ëŠ” ì‹œì )
     public void OnHit()
     {
         Debug.Log("OnHit");
 
-        //Å¸°İÆÇÁ¤ ·ÎÁ÷±¸Çö(Á÷Á¢ ±¸ÇöX ÆÇ´Ü ÁÖÃ¼ ½ºÅ©¸³Æ®¿¡¼­ ÆÇ´Ü)
+        //íƒ€ê²©íŒì • ë¡œì§êµ¬í˜„(ì§ì ‘ êµ¬í˜„X íŒë‹¨ ì£¼ì²´ ìŠ¤í¬ë¦½íŠ¸ì—ì„œ íŒë‹¨)
         OnSwingBat?.Invoke();
         timingUI.StopHitterCoroutine();
     }

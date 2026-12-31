@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,21 +10,21 @@ public class HitterFlowManager : MonoBehaviour
     [SerializeField]
     private UIManager uiMan;
 
-    [Header("°ø ½ºÅ©¸³Æ®")]
+    [Header("ê³µ ìŠ¤í¬ë¦½íŠ¸")]
     [SerializeField]
     private Ball ball;
 
-    [Header("Å¸ÀÚ ·ÎÁ÷ UI")]
+    [Header("íƒ€ì ë¡œì§ UI")]
     [SerializeField]
     private HitterTimingGaugeUI timingUI;
 
-    [Header("Å¸ÀÚ Á¤È®µµ º¯¼ö")]
+    [Header("íƒ€ì ì •í™•ë„ ë³€ìˆ˜")]
     private HitterAccuracyConfig hitterAccData;
 
-    [Header("Å¸ÀÚ Á¤È®µµ °è»ê")]
+    [Header("íƒ€ì ì •í™•ë„ ê³„ì‚°")]
     private HitterJudge hitterJudge;
 
-    //ÃÖÁ¾ ÆÇ´Ü Ç¥½Ã ÅØ½ºÆ®
+    //ìµœì¢… íŒë‹¨ í‘œì‹œ í…ìŠ¤íŠ¸
     [SerializeField]
     private TextMeshProUGUI finalJudgeText;
 
@@ -32,25 +32,25 @@ public class HitterFlowManager : MonoBehaviour
     private void Start()
     {
         timingUI = uiMan.Get<HitterTimingGaugeUI>();
-        //Å¸ÀÚ Å¸ÀÌ¹Ö µ¥ÀÌÅÍ »ı¼º
+        //íƒ€ì íƒ€ì´ë° ë°ì´í„° ìƒì„±
         hitterAccData = new HitterAccuracyConfig();
         hitterJudge = new HitterJudge(hitterAccData);
         SetEvent();
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     void SetEvent()
     {
         timingUI.OnTimingFinished += SetHitterJudge;
     }
     
-    //ÀÌº¥Æ® ±¸µ¶ ÇØÁ¦
+    //ì´ë²¤íŠ¸ êµ¬ë… í•´ì œ
     private void OnDisable()
     {
         timingUI.OnTimingFinished -= SetHitterJudge;
     }
     public void HitterLogicStart(float duration)
     {
-        //Á¤È®µµ µ¥ÀÌÅÍ¿Í ±¸¼Óº¯¼ö ³Ñ°ÜÁÖ±â
+        //ì •í™•ë„ ë°ì´í„°ì™€ êµ¬ì†ë³€ìˆ˜ ë„˜ê²¨ì£¼ê¸°
         uiMan.Show<HitterTimingGaugeUI>(new object[] { duration, hitterAccData });
     }
 
@@ -59,16 +59,16 @@ public class HitterFlowManager : MonoBehaviour
         //uiMan.Hide<HitterTimingGaugeUI>();       
     }
 
-    //Å¸ÀÚ Á¤È®µµ ÆÇÁ¤
+    //íƒ€ì ì •í™•ë„ íŒì •
     void SetHitterJudge(float ratio)
     {
-        //Å¸ÀÚ Å¸ÀÌ¹Ö ÆÇ´Ü
+        //íƒ€ì íƒ€ì´ë° íŒë‹¨
         var hitterResult = 
         hitterJudge.HitterTimingJudge(ratio);
         OnHitterAccuracyResult.Invoke(hitterResult);
     }
 
-    //ÃÖÁ¾ ÆÇ´Ü UI¿¡ Ç¥½Ã
+    //ìµœì¢… íŒë‹¨ UIì— í‘œì‹œ
     public void ShowJudgeResult(FinalHitResult result)
     {
         finalJudgeText.gameObject.SetActive(true);

@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +10,7 @@ public class BallChoiceBtn : MonoBehaviour
     [SerializeField]
     private PitchType pitchType;
 
-    //º±≈√«— ±∏¡æ ¡§∫∏ ≥—∞‹¡÷±‚
+    //ÏÑ†ÌÉùÌïú Íµ¨Ï¢Ö Ï†ïÎ≥¥ ÎÑòÍ≤®Ï£ºÍ∏∞
     public void OnClickBallChoiceBtn()
     {
         ballUI.SelectPitchType(pitchType);          
